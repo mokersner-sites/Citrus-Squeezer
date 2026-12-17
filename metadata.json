@@ -1,0 +1,6 @@
+{
+  "name": "מלכה — מסחטת הדרים המקצועית Citrus Squeezer",
+  "description": "חנות אונליין למסחטת ההדרים המקצועית Citrus Squeezer מבית מלכה — מנוע 1/6 כ״ס שקט, גוף אלומיניום עמיד, קערה ומוט נירוסטה, תשלום מאובטח עם Grow ומשלוח לכל הארץ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

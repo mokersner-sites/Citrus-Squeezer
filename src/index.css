@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-ui);
+  --font-serif: var(--font-display);
+  --font-mono: "Inter", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+}
+
+:root {
+  /* Multi-script stack: Inter renders Latin/English & digits; Heebo renders Hebrew seamlessly */
+  --font-heebo: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-inter: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-ui: "Inter", "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Rubik", "Inter", "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Warm limestone surfaces preserved; soft charcoal & slate text for eye-friendly WCAG AAA contrast */
+  --background: oklch(0.962 0.012 82);
+  --foreground: #111827;
+  --card: oklch(0.988 0.006 85);
+  --card-foreground: #111827;
+  --primary: oklch(0.67 0.175 46);
+  --primary-foreground: #F8FAFC;
+  --secondary: oklch(0.93 0.014 80);
+  --secondary-foreground: #1E293B;
+  --muted: oklch(0.935 0.012 80);
+  --muted-foreground: #4B5563;
+  --accent: oklch(0.92 0.025 75);
+  --accent-foreground: #111827;
+  --destructive: oklch(0.52 0.2 26);
+  --border: oklch(0.875 0.016 78);
+  --ring: oklch(0.67 0.175 46);
+}
+
+/* Eye-friendly off-white & cool-slate text tokens whenever dark mode is active */
+.dark {
+  --foreground: #F8FAFC;
+  --card-foreground: #F8FAFC;
+  --secondary-foreground: #E2E8F0;
+  --muted-foreground: #94A3B8;
+  --accent-foreground: #F8FAFC;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    font-family: var(--font-ui);
+    background-color: #f6f2ea;
+    background-color: var(--background);
+    color: var(--foreground);
+    max-width: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--foreground);
+    max-width: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: inherit;
+  }
+
+  p,
+  li,
+  dd {
+    line-height: 1.6;
+  }
+
+  label,
+  dt,
+  th,
+  button,
+  summary {
+    font-weight: 500;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font-family: var(--font-ui);
+  }
+
+  /* Keep form controls crisp and prevent mobile browser auto-zoom */
+  @media (max-width: 640px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+    select,
+    textarea {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+  }
+
+  [dir="ltr"] {
+    font-family: var(--font-inter), var(--font-heebo);
+    font-variant-numeric: tabular-nums;
+  }
+
+  time,
+  input[type="number"],
+  input[type="tel"] {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-display);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Strengthen stroke clarity on compact UI text */
+.text-xs {
+  line-height: 1.5;
+}
+
+.text-sm {
+  line-height: 1.55;
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid #E8742A;
+  outline-offset: 2px;
+}
+
+/* Smooth details summary */
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Hide all native iOS/WebKit controls & play overlays on chromeless videos */
+video.chromeless-video::-webkit-media-controls,
+video.chromeless-video::-webkit-media-controls-enclosure,
+video.chromeless-video::-webkit-media-controls-panel,
+video.chromeless-video::-webkit-media-controls-play-button,
+video.chromeless-video::-webkit-media-controls-start-playback-button,
+video.chromeless-video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
