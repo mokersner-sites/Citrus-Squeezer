@@ -206,7 +206,11 @@ function passesCsrfCheck(req: Request): boolean {
   if (req.headers['x-requested-with'] === 'XMLHttpRequest') {
     return true;
   }
-  const TRUSTED_PROXY_ORIGINS = new Set(['citrussqueezer.vercel.app']);
+  const TRUSTED_PROXY_ORIGINS = new Set([
+    'tafasta.co.il',
+    'www.tafasta.co.il',
+    'citrussqueezer.vercel.app',
+  ]);
   const origin = req.headers.origin;
   const host = (req.headers['x-forwarded-host'] || req.headers.host || '')
     .toString()
