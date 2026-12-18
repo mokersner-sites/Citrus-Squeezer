@@ -478,7 +478,9 @@ export function SellPageBuilderModal({
     }
   };
 
-  const fullShareUrl = `${(siteUrl || window.location.origin).replace(/\/$/, '')}/sell/${slug || 'offer'}`;
+  const cleanSiteUrl =
+    siteUrl && !/\.vercel\.app(\/|$)/i.test(siteUrl) ? siteUrl : '';
+  const fullShareUrl = `${(cleanSiteUrl || window.location.origin).replace(/\/$/, '')}/sell/${slug || 'offer'}`;
 
   const copyShareUrl = () => {
     navigator.clipboard?.writeText(fullShareUrl);

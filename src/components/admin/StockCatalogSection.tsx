@@ -177,7 +177,9 @@ export function StockCatalogSection({
   };
 
   const copyLink = (key: string, path: string) => {
-    const full = `${(siteUrl || window.location.origin).replace(/\/$/, '')}${path}`;
+    const cleanSiteUrl =
+      siteUrl && !/\.vercel\.app(\/|$)/i.test(siteUrl) ? siteUrl : '';
+    const full = `${(cleanSiteUrl || window.location.origin).replace(/\/$/, '')}${path}`;
     navigator.clipboard?.writeText(full);
     setCopiedKey(key);
     setTimeout(() => setCopiedKey(null), 1800);

@@ -22,6 +22,15 @@ async function startServer() {
   app.use(express.json({ limit: '2mb' }));
   app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 
+  // Clear any legacy dev-mode PWA service worker still registered in browsers
+  app.get(['/dev-sw.js', '/sw.js'], (_req, res) => {
+    res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+    res.send(
+      `self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',(e)=>e.waitUntil((async()=>{try{const ks=await caches.keys();await Promise.all(ks.map((k)=>caches.delete(k)));}catch{}try{await self.registration.unregister();}catch{}const cs=await self.clients.matchAll({type:'window'});for(const c of cs){if('navigate'in c)c.navigate(c.url);}})()));`,
+    );
+  });
+
   // Mount all /api/* routes before SPA fallback
   app.use('/api', createApiRouter());
 
@@ -40,6 +49,7 @@ async function startServer() {
     app.get('*', (_req, res) => {
       const indexHtml = path.join(distDir, 'index.html');
       if (fs.existsSync(indexHtml)) {
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
         res.sendFile(indexHtml);
       } else {
         res.status(404).send('Build output not found.');

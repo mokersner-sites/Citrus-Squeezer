@@ -506,7 +506,12 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
   );
   const displayedOrders = showAllOrders ? data.orders : paidAndShippedOrders;
   const paidCount = data.orders.filter((o) => o.status === 'paid').length;
-  const baseUrl = data.apiSettings.siteUrl || window.location.origin;
+  const configuredSiteUrl = data.apiSettings.siteUrl?.trim() || '';
+  const isPreviewVercelUrl = /\.vercel\.app(\/|$)/i.test(configuredSiteUrl);
+  const baseUrl =
+    configuredSiteUrl && !isPreviewVercelUrl
+      ? configuredSiteUrl.replace(/\/$/, '')
+      : window.location.origin;
 
   const apiEndpointReference = [
     { label: 'יצירת תשלום (Checkout)', method: 'POST', url: `${baseUrl}/api/payments/create` },
@@ -521,7 +526,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Admin Top Header */}
-      <header className="sticky top-0 z-30 border-b border-border/80 bg-[#f6f2ea]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-border bg-[#faf7f2]/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <SafeImage

@@ -55,10 +55,10 @@ export function Hero({
   return (
     <section className="relative pt-8 pb-14 sm:pt-12 sm:pb-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-stretch gap-10 min-[820px]:grid-cols-12 lg:gap-12">
           {/* Start (Right in RTL): Editorial copy, CTAs, trust markers, live color controls */}
-          <div className="flex flex-col justify-center lg:col-span-6">
-            <p className="text-xs sm:text-sm font-medium tracking-wide text-[#B95619] mb-3">
+          <div className="flex flex-col justify-center min-[820px]:col-span-6">
+            <p className="text-xs sm:text-sm font-medium tracking-wide text-[#b9530c] mb-3">
               {settings.heroEyebrow}
             </p>
 
@@ -74,12 +74,12 @@ export function Hero({
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <a
                 href="#order"
-                className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#E8742A] px-7 py-3 text-base font-semibold text-white shadow-sm transition-all duration-150 hover:bg-[#d5651e] active:scale-[0.98] whitespace-nowrap"
+                className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#e06d1b] px-7 py-3 text-base font-semibold text-white shadow-sm transition-all duration-150 hover:bg-[#b9530c] active:scale-[0.98] whitespace-nowrap"
               >
                 להזמנה · <span className="mr-1 tabular-nums">{formatILS(settings.price)}</span>
               </a>
               <a
-                href="#details"
+                href="#features"
                 className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-foreground/20 bg-card px-6 py-3 text-base font-medium text-foreground transition-colors duration-150 hover:bg-secondary whitespace-nowrap"
               >
                 מפרט מלא
@@ -151,7 +151,7 @@ export function Hero({
           </div>
 
           {/* End (Left in RTL): Interactive Product Gallery */}
-          <div className="flex flex-col justify-center lg:col-span-6">
+          <div className="flex flex-col justify-center min-[820px]:col-span-6">
             <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm">
               <div className="relative aspect-[4/3] w-full max-h-[85svh] md:max-h-[80dvh] overflow-hidden">
                 {activeImage.mediaType === 'video' ? (

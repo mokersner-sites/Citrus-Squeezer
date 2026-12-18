@@ -99,7 +99,7 @@ interface SiteFooterProps {
 
 export function SiteFooter({ settings, onOpenLegal }: SiteFooterProps) {
   return (
-    <footer className="border-t border-border/80 bg-[#EDE6D9]/70 py-12">
+    <footer className="border-t border-border bg-[#f4efe6]/85 py-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-md">
@@ -108,7 +108,7 @@ export function SiteFooter({ settings, onOpenLegal }: SiteFooterProps) {
                 src={ASSET_IMAGES.logo}
                 alt={`לוגו ${settings.brandName}`}
                 loading="lazy"
-                className="h-8 w-8 rounded-full object-cover border border-border/70"
+                className="h-8 w-8 rounded-full object-cover border border-border"
               />
               <span className="font-editorial text-2xl font-bold text-foreground">
                 {settings.brandName}
@@ -123,7 +123,7 @@ export function SiteFooter({ settings, onOpenLegal }: SiteFooterProps) {
             aria-label="ניווט תחתון"
             className="flex flex-wrap items-center gap-5 text-sm text-muted-foreground"
           >
-            <a href="#details" className="hover:text-foreground transition-colors">
+            <a href="#features" className="hover:text-foreground transition-colors">
               מפרט ויתרונות
             </a>
             <a href="#quiet" className="hover:text-foreground transition-colors">

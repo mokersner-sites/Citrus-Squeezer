@@ -239,10 +239,10 @@ export function OrderForm({
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-12"
+          className="mt-10 grid grid-cols-1 items-start gap-8 min-[820px]:grid-cols-12"
         >
           {/* Right/Start Column: 5 Clear Checkout Steps */}
-          <div className="space-y-6 sm:space-y-8 lg:col-span-7 min-w-0">
+          <div className="space-y-6 sm:space-y-8 min-[820px]:col-span-7 min-w-0">
             {/* Step 01: Color Radio Cards */}
             <fieldset className="rounded-2xl border border-border/80 bg-card p-4 sm:p-6">
               <legend className="sr-only">01. בחירת גימור וצבע</legend>
@@ -698,7 +698,7 @@ export function OrderForm({
           </div>
 
           {/* Left/End Column: Sticky Order Summary Card */}
-          <aside className="lg:col-span-5 lg:sticky lg:top-24 min-w-0">
+          <aside className="min-[820px]:col-span-5 min-[820px]:sticky min-[820px]:top-24 min-w-0">
             <div className="rounded-2xl border border-border/80 bg-card p-4 sm:p-6 shadow-xs">
               <h3 className="font-editorial text-2xl font-bold text-foreground pb-4 border-b border-border/70">
                 סיכום הזמנה
@@ -778,7 +778,7 @@ export function OrderForm({
               <button
                 type="submit"
                 disabled={submitting || !anyInStock || !settings.paymentEnabled}
-                className="mt-6 flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-[#E8742A] px-6 py-3.5 text-base font-semibold text-white shadow-sm transition-all duration-150 hover:bg-[#d5651e] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-55"
+                className="mt-6 flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-[#e06d1b] px-6 py-3.5 text-base font-semibold text-white shadow-sm transition-all duration-150 hover:bg-[#b9530c] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-55"
               >
                 {submitting ? (
                   <>

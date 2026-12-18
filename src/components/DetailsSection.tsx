@@ -162,10 +162,14 @@ export function DetailsSection({
   };
 
   return (
-    <section id="details" className="border-t border-border/70 py-16 sm:py-22">
+    <section
+      id="features"
+      className="relative border-t border-border py-16 sm:py-22 scroll-mt-16"
+    >
+      <span id="details" className="sr-only scroll-mt-16" aria-hidden="true" />
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs sm:text-sm font-medium text-[#B95619] mb-2">
+          <p className="text-xs sm:text-sm font-medium text-[#b9530c] mb-2">
             {eyebrow}
           </p>
           <h2 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
@@ -173,16 +177,16 @@ export function DetailsSection({
           </h2>
         </div>
 
-        {/* Feature Cards */}
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {/* 3-Column Responsive Features Grid */}
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 min-[820px]:grid-cols-3">
           {featureCards.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.key}
-                className="rounded-xl border border-border/80 bg-card p-6 transition-transform duration-200 hover:-translate-y-0.5"
+                className="rounded-xl border border-border bg-card p-6 transition-transform duration-200 hover:-translate-y-0.5"
               >
-                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#E8742A]/12 text-[#C85E1B]">
+                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#e06d1b]/12 text-[#b9530c]">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <h3 className="text-base font-semibold text-foreground">
