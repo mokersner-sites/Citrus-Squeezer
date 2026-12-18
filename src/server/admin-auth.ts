@@ -206,6 +206,7 @@ function passesCsrfCheck(req: Request): boolean {
   if (req.headers['x-requested-with'] === 'XMLHttpRequest') {
     return true;
   }
+  const TRUSTED_PROXY_ORIGINS = new Set(['citrussqueezer.vercel.app']);
   const origin = req.headers.origin;
   const host = (req.headers['x-forwarded-host'] || req.headers.host || '')
     .toString()
@@ -214,7 +215,7 @@ function passesCsrfCheck(req: Request): boolean {
   if (origin && host) {
     try {
       const originHost = new URL(origin).host;
-      return originHost === host;
+      return originHost === host || TRUSTED_PROXY_ORIGINS.has(originHost);
     } catch {
       return false;
     }
